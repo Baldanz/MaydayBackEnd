@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="14.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Handlers\Systems\AccessControl\Account\Main\" />
+		<Folder Include="Handlers\Systems\AccessControl\Account\Sub\" />
+		<Folder Include="Handlers\Systems\AccessControl\Systems\Create\" />
+		<Folder Include="Handlers\Systems\AccessControl\Systems\Delete\" />
+		<Folder Include="Handlers\Systems\AccessControl\Systems\Get\" />
+		<Folder Include="Handlers\Systems\AccessControl\Systems\List\" />
+		<Folder Include="Handlers\Systems\AccessControl\Systems\Update\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Arckdan.Mayday.Common\Arckdan.Mayday.Common.csproj" />
+	  <ProjectReference Include="..\Arckdan.Mayday.Domain\Arckdan.Mayday.Domain.csproj" />
+	  <ProjectReference Include="..\Arckdan.Mayday.PostgreSql.Repository\Arckdan.Mayday.PostgreSql.Repository.csproj" />
+	  <ProjectReference Include="..\Arckdan.Mayday.Services\Arckdan.Mayday.Services.csproj" />
+	</ItemGroup>
+
+</Project>

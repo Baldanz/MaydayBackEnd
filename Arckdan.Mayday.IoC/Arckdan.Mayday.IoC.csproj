@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Arckdan.Mayday.Common\Arckdan.Mayday.Common.csproj" />
+    <ProjectReference Include="..\Arckdan.Mayday.Domain\Arckdan.Mayday.Domain.csproj" />
+    <ProjectReference Include="..\Arckdan.Mayday.Messaging\Arckdan.Mayday.Messaging.csproj" />
+    <ProjectReference Include="..\Arckdan.Mayday.MySqlRepository\Arckdan.Mayday.MySql.Repository.csproj" />
+    <ProjectReference Include="..\Arckdan.Mayday.PostgreSql.Repository\Arckdan.Mayday.PostgreSql.Repository.csproj" />
+    <ProjectReference Include="..\Arckdan.Mayday.Services\Arckdan.Mayday.Services.csproj" />
+  </ItemGroup>
+
+</Project>

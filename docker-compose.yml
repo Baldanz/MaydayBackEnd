@@ -1,0 +1,97 @@
+services:
+  arckdan.mayday.api:
+    image: ${DOCKER_REGISTRY-}arckdanmaydayapi
+    build:
+      context: .
+      dockerfile: Arckdan.Mayday.Api/Dockerfile
+    environment:
+
+      RabbitMqSettings__Insert__AmqpUri: amqp://guest:arckdan_mayday_sa@rabbitmq:5672
+      RabbitMqSettings__Insert__ExchangeName: arckdan.mayday.exchange
+      RabbitMqSettings__Insert__QueueName: arckdan.mayday.insert.queue
+      RabbitMqSettings__Insert__RoutingKey: arckdan.mayday.insert
+      RabbitMqSettings__Insert__RetryQueueName: arckdan.mayday.insert.retry.queue
+      RabbitMqSettings__Insert__RetryRoutingKey: arckdan.mayday.insert.retry
+
+      RabbitMqSettings__Delete__AmqpUri: amqp://guest:arckdan_mayday_sa@rabbitmq:5672
+      RabbitMqSettings__Delete__ExchangeName: arckdan.mayday.exchange
+      RabbitMqSettings__Delete__QueueName: arckdan.mayday.delete.queue
+      RabbitMqSettings__Delete__RoutingKey: arckdan.mayday.delete
+      RabbitMqSettings__Delete__RetryQueueName: arckdan.mayday.delete.retry.queue
+      RabbitMqSettings__Delete__RetryRoutingKey: arckdan.mayday.delete.retry
+
+  arckdan.mayday.ldap:
+    container_name: arckdan_mayday_ldap
+    image: osixia/openldap:1.5.0
+    environment:
+      LDAP_ORGANISATION: Arckdan Technologies
+      LDAP_DOMAIN: arckdantech
+      LDAP_ADMIN_PASSWORD: arckdan_mayday_pwd
+    ports:
+      - "389:389"
+      - "636:636"
+    restart: unless-stopped
+
+  arckdan.mayday.postgresql.database:
+    container_name: arckdan_mayday_postgresql_database
+    image: postgres:13
+    environment:
+      POSTGRES_DB: arckdan_mayday_db
+      POSTGRES_USER: arckdan_mayday_sa
+      POSTGRES_PASSWORD: arckdan_mayday_pwd
+    ports:
+      - "5432:5432"
+
+  arckdan.mayday.mysql.database:
+    container_name: arckdan_mayday_mysql_database
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: arckdan_mayday_root_pwd
+      MYSQL_DATABASE: arckdan_mayday_db
+      MYSQL_USER: arckdan_mayday_sa
+      MYSQL_PASSWORD: arckdan_mayday_pwd
+    ports:
+      - "3306:3306"
+
+  arckdan.mayday.mongo.database:
+    container_name: arckdan_mayday_mongo_database
+    image: mongo:6.0.9
+    environment:
+        MONGO_INITDB_ROOT_USERNAME: arckdan_mayday_sa
+        MONGO_INITDB_ROOT_PASSWORD: arckdan_mayday_pwd
+    ports:
+    - "27017:27017"
+
+  arckdan.mayday.cache.database:
+    container_name: arckdan_mayday_cache_database
+    image: redis:7.4.1-alpine     
+    command: redis-server --requirepass arckdan_mayday_pwd
+    ports:
+       - "6379:6379"
+
+  arckdan.mayday.rabbitmq:
+    image: rabbitmq:3-management
+    container_name: arckdan_mayday_rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: arckdan_mayday_sa
+      RABBITMQ_DEFAULT_PASS: arckdan_mayday_pwd
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  arckdan.mayday.worker:
+    build:
+      context: .
+      dockerfile: Arckdan.Mayday.RabbitMQWorker/Dockerfile
+    container_name: arckdan_mayday_worker
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Rabbit__Host: arckdan.mayday.rabbitmq
+      Rabbit__User: arckdan_mayday_sa
+      Rabbit__Pass: arckdan_mayday_pwd
+    working_dir: /app
+    ports:
+      - "5005:5005"
+    depends_on:
+      - arckdan.mayday.rabbitmq

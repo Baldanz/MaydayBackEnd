@@ -1,0 +1,77 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>3ba3d8db-10e0-4ca5-be70-19d8740a0466</UserSecretsId>
+		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+		<DockerComposeProjectPath>..\docker-compose.dcproj</DockerComposeProjectPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Content Include="Properties\launchSettings.json" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="MediatR" Version="12.4.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication" Version="2.2.0" />
+		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.14.0" />
+		<PackageReference Include="Serilog" Version="4.2.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.0.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.10" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.10" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.10" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.14" />
+		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.0" />
+		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.8" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Controllers\Systems\AccessControl\Account\Main\" />
+		<Folder Include="Controllers\Systems\AccessControl\Account\Sub\" />
+		<Folder Include="Controllers\Systems\MobileApp\" />
+		<Folder Include="Features\Systems\AccessControl\Account\Main\Create\" />
+		<Folder Include="Features\Systems\AccessControl\Account\Main\Delete\" />
+		<Folder Include="Features\Systems\AccessControl\Account\Main\Get\" />
+		<Folder Include="Features\Systems\AccessControl\Account\Main\List\" />
+		<Folder Include="Features\Systems\AccessControl\Account\Main\Update\" />
+		<Folder Include="Features\Systems\AccessControl\Account\Sub\Create\" />
+		<Folder Include="Features\Systems\AccessControl\Account\Sub\Delete\" />
+		<Folder Include="Features\Systems\AccessControl\Account\Sub\Get\" />
+		<Folder Include="Features\Systems\AccessControl\Account\Sub\List\" />
+		<Folder Include="Features\Systems\AccessControl\Account\Sub\Update\" />
+		<Folder Include="Features\Systems\AccessControl\Systems\Create\" />
+		<Folder Include="Features\Systems\AccessControl\Systems\Delete\" />
+		<Folder Include="Features\Systems\AccessControl\Systems\Get\" />
+		<Folder Include="Features\Systems\AccessControl\Systems\List\" />
+		<Folder Include="Features\Systems\AccessControl\Systems\Update\" />
+		<Folder Include="Features\Systems\LandingPage\Leads\Delete\" />
+		<Folder Include="Features\Systems\LandingPage\Leads\Get\" />
+		<Folder Include="Features\Systems\LandingPage\Leads\List\" />
+		<Folder Include="Features\Systems\LandingPage\Leads\Update\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Home\Create\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Home\Delete\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Home\Get\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Home\List\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Home\Update\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Personal\Create\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Personal\Delete\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Personal\Get\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Personal\List\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Personal\Update\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Vehicle\Create\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Vehicle\Delete\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Vehicle\Get\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Vehicle\List\" />
+		<Folder Include="Features\Systems\MobileApp\Users\Vehicle\Update\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Arckdan.Mayday.Application\Arckdan.Mayday.Application.csproj" />
+	  <ProjectReference Include="..\Arckdan.Mayday.Common\Arckdan.Mayday.Common.csproj" />
+	  <ProjectReference Include="..\Arckdan.Mayday.IoC\Arckdan.Mayday.IoC.csproj" />
+	</ItemGroup>
+
+</Project>

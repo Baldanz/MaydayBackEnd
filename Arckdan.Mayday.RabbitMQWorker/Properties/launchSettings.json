@@ -1,0 +1,23 @@
+{
+  "profiles": {
+    "Arckdan.Mayday.RabbitMQWorker": {
+      "commandName": "Project"
+    },
+    "RabbitMQWorker (Docker-compose)": {
+      "commandName": "DockerCompose",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      },
+      "serviceName": "worker",
+      "dockerComposeFile": "../docker-compose.yml",
+      "dockerComposeLaunchSettings": {
+        "serviceProfiles": [
+          "worker"
+        ]
+      }
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
